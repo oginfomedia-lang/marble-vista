@@ -1,0 +1,10 @@
+import api from './api'
+
+export const login = (email, password) =>
+  api.post('/auth/login', { email, password }).then((r) => r.data.data)
+
+export const getProfile = () =>
+  api.get('/auth/profile').then((r) => r.data.data)
+
+export const logout = () =>
+  api.post('/auth/logout').then((r) => r.data)

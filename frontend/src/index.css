@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold:        #C9A84C;
+  --color-gold-dark:   #A07830;
+  --color-gold-light:  #E8C97A;
+  --color-beige:       #F5F0E8;
+  --color-cream:       #EDE7DA;
+  --color-ivory:       #FAFAF8;
+  --color-charcoal:    #1C1C1C;
+  --color-dark:        #2C2C2C;
+  --color-muted:       #6B6560;
+
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: #FAFAF8;
+  color: #1C1C1C;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* Marble gradient used in hero + section backgrounds */
+.marble-bg {
+  background: linear-gradient(135deg, #f8f4ef 0%, #ede7da 30%, #f4f0ea 60%, #e8dfd4 100%);
+}
+
+/* Gold underline accent for headings */
+.gold-underline {
+  position: relative;
+  display: inline-block;
+}
+.gold-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 56px;
+  height: 2px;
+  background: #C9A84C;
+}
+
+/* Smooth image zoom on card hover */
+.img-zoom img { transition: transform 0.5s ease; }
+.img-zoom:hover img { transform: scale(1.05); }
+
+/* Premium button */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  background: #C9A84C;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease;
+  text-decoration: none;
+}
+.btn-gold:hover { background: #A07830; transform: translateY(-1px); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 27px;
+  background: transparent;
+  color: #C9A84C;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: 1px solid #C9A84C;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-decoration: none;
+}
+.btn-outline:hover { background: #C9A84C; color: #fff; }
+
+/* Section spacing */
+.section { padding: 80px 0; }
+.section-sm { padding: 56px 0; }
+
+/* Container */
+.container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+/* Stock badge */
+.badge-available { background: #d1fae5; color: #065f46; font-size: 11px; padding: 2px 8px; border-radius: 2px; font-weight: 500; }
+.badge-low       { background: #fef3c7; color: #92400e; font-size: 11px; padding: 2px 8px; border-radius: 2px; font-weight: 500; }
+.badge-out       { background: #fee2e2; color: #991b1b; font-size: 11px; padding: 2px 8px; border-radius: 2px; font-weight: 500; }
+
+/* Input base */
+.input-base {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #ddd8d0;
+  background: #fff;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: #1C1C1C;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input-base:focus { border-color: #C9A84C; }
+
+/* Loading skeleton pulse */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* Filter sidebar — hide scrollbar visually while keeping scroll functional */
+.filter-sidebar { scrollbar-width: none; -ms-overflow-style: none; }
+.filter-sidebar::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* ── Scroll-triggered reveal ───────────────────────────────────────── */
+.reveal { opacity: 0; }
+.reveal.visible { animation: fadeSlideUp 0.6s ease forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal.visible { animation: none; opacity: 1; }
+}
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Shimmer skeleton cards ────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -800px 0; }
+  100% { background-position: 800px 0; }
+}
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #F0EBE3 25%, #E8E0D8 50%, #F0EBE3 75%);
+  background-size: 1600px 100%;
+  animation: shimmer 1.5s ease infinite;
+}
+
+/* ── Fade-in (lightbox overlay, modal backdrop) ─────────────────────── */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-overlay { animation: fadeIn 0.2s ease forwards; }
+
+/* ── Scale-in (modal panel) ────────────────────────────────────────── */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.modal-panel { animation: scaleIn 0.22s ease forwards; }
+
+/* ── Gallery image crossfade ───────────────────────────────────────── */
+.gallery-img { animation: fadeIn 0.25s ease; }
+
+/* ── Product card hover ────────────────────────────────────────────── */
+.product-card { transition: box-shadow 0.35s, border-color 0.35s !important; }
+.product-card:hover { border-color: rgba(201,168,76,0.4) !important; box-shadow: 0 12px 40px rgba(0,0,0,0.12) !important; }
+.card-hover-overlay { transform: translateY(36px); transition: transform 0.4s ease; }
+.product-card:hover .card-hover-overlay { transform: translateY(0); }
+
+/* Floating WhatsApp button */
+.whatsapp-float {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 56px;
+  height: 56px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  z-index: 999;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+}
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 28px rgba(37,211,102,0.55);
+}

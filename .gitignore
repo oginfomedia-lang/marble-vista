@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Environment files (never commit secrets)
+.env
+.env.local
+
+# Build outputs
+frontend/dist/
+frontend/build/
+
+# Backend uploads (served from Cloudinary)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+*.log
