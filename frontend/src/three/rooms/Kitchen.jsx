@@ -79,6 +79,21 @@ export default function Kitchen({ applied = {} }) {
         <meshStandardMaterial color="#ede7da" roughness={0.4} />
       </mesh>
 
+      {/* Counter top surface — back wall counter */}
+      <Surface
+        url={applied.counterTop?.url}
+        rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.985, -4.0]}
+        args={[7, 0.9]} repeatX={8} repeatY={1}
+        plainColor="#d4c8b8"
+      />
+      {/* Counter top surface — left wall counter */}
+      <Surface
+        url={applied.counterTop?.url}
+        rotation={[-Math.PI / 2, 0, 0]} position={[-4.0, 0.985, -1.5]}
+        args={[0.9, 5]} repeatX={1} repeatY={6}
+        plainColor="#d4c8b8"
+      />
+
       <KitchenFurniture />
 
       <ContactShadows position={[0, 0.01, 0]} opacity={0.3} scale={10} blur={2} far={4} />

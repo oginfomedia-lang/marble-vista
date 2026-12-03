@@ -132,8 +132,16 @@ export default function ProductFormPage() {
               </Field>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                <Field label="SKU" required>
-                  <input className="input-base" name="sku" value={form.sku} onChange={handleChange} required placeholder="MV-001" />
+                <Field label="SKU">
+                  {form.sku ? (
+                    <div className="input-base" style={{ background: '#F9FAFB', color: '#6B7280', cursor: 'default', display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <span style={{ fontFamily: 'monospace', fontWeight: 600, color: '#374151', letterSpacing: 1 }}>{form.sku}</span>
+                    </div>
+                  ) : (
+                    <div className="input-base" style={{ background: '#F9FAFB', color: '#9CA3AF', cursor: 'default', fontStyle: 'italic' }}>
+                      Auto-generated on save
+                    </div>
+                  )}
                 </Field>
                 <Field label="Category" required>
                   <select className="input-base" name="category_id" value={form.category_id} onChange={handleChange} required>

@@ -4,6 +4,22 @@ const { success, error } = require('../utils/apiResponse');
 const slugify = require('../utils/slugify');
 const { uploadToCloudinary, deleteFromCloudinary } = require('../middleware/upload');
 
+// Generate a unique SKU: SS-YYMMDD-XXXX  (e.g. SS-241203-K7P2)
+const generateUniqueSKU = async () => {
+  const d = new Date()
+  const yy = String(d.getFullYear()).slice(-2)
+  const mm = String(d.getMonth() + 1).padStart(2, '0')
+  const dd = String(d.getDate()).padStart(2, '0')
+  for (let i = 0; i < 10; i++) {
+    const suffix = Math.random().toString(36).slice(2, 6).toUpperCase()
+    const candidate = `SS-${yy}${mm}${dd}-${suffix}`
+    const exists = await Product.findOne({ where: { sku: candidate }, attributes: ['id'] })
+    if (!exists) return candidate
+  }
+  // Extremely unlikely fallback: add ms timestamp
+  return `SS-${yy}${mm}${dd}-${Date.now().toString(36).slice(-4).toUpperCase()}`
+}
+
 const buildWhere = (query) => {
   const where = {};
   if (query.search) {
@@ -124,17 +140,18 @@ const getOne = async (req, res, next) => {
 const create = async (req, res, next) => {
   try {
     const {
-      category_id, sku, name, description, price_per_sqft, unit,
+      category_id, name, description, price_per_sqft, unit,
       finish, material, thickness_mm, length_cm, width_cm, texture_url,
       is_active, is_featured, initial_stock,
     } = req.body;
 
-    if (!category_id || !sku || !name || !price_per_sqft) {
-      return error(res, 'category_id, sku, name and price_per_sqft are required', 400);
+    if (!category_id || !name || !price_per_sqft) {
+      return error(res, 'category_id, name and price_per_sqft are required', 400);
     }
 
     const toBool = (v) => v === 'true' || v === true || v === 1 ? 1 : 0;
 
+    const sku = await generateUniqueSKU();
     const slug = slugify(name);
     const product = await Product.create({
       category_id, sku, name, slug, description, price_per_sqft, unit: unit || 'sqft',
@@ -178,9 +195,9 @@ const update = async (req, res, next) => {
 
     const toBool = (v) => v === 'true' || v === true || v === 1 ? 1 : 0;
     const fields = [
-      'category_id','sku','name','description','price_per_sqft','unit',
+      'category_id','name','description','price_per_sqft','unit',
       'finish','material','thickness_mm','length_cm','width_cm','texture_url',
-    ];
+    ]; // sku is intentionally excluded — auto-generated and immutable after creation
     const boolFields = ['is_active', 'is_featured'];
     const updates = {};
     fields.forEach((f) => { if (req.body[f] !== undefined) updates[f] = req.body[f]; });
@@ -226,8 +243,16 @@ const toggleStatus = async (req, res, next) => {
 
 const remove = async (req, res, next) => {
   try {
-    const product = await Product.findByPk(req.params.id);
+    const product = await Product.findByPk(req.params.id, {
+      include: [{ model: ProductImage }],
+    });
     if (!product) return error(res, 'Product not found', 404);
+    // Delete all Cloudinary assets before removing DB rows
+    await Promise.allSettled(
+      (product.ProductImages || [])
+        .filter((img) => img.public_id)
+        .map((img) => deleteFromCloudinary(img.public_id))
+    );
     await product.destroy();
     req.app.get('io').emit('product:deleted', { id: req.params.id });
     return success(res, null, 'Product deleted');

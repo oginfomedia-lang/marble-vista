@@ -22,14 +22,14 @@ export default function Footer() {
   const address = settings?.address || ''
 
   return (
-    <footer style={{ background: '#1C1C1C', color: '#ccc', paddingTop: 64, paddingBottom: 32 }}>
+    <footer style={{ background: '#1A3C5E', color: '#CBD8E5', paddingTop: 64, paddingBottom: 32 }}>
       <div className="container">
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 48, paddingBottom: 48, borderBottom: '1px solid #333' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 48, paddingBottom: 48, borderBottom: '1px solid #2A5A7E' }}>
 
           {/* Brand */}
           <div>
             <div style={{ marginBottom: 16 }}>
-              <span style={{ fontFamily: 'var(--font-heading)', fontSize: 24, color: '#fff', letterSpacing: 2 }}>
+              <span style={{ fontFamily: 'var(--font-heading)', fontSize: 24, color: '#E8F4FA', letterSpacing: 2 }}>
                 {(settings?.business_name || 'SHIVSHAKTI DISTRIBUTERS').toUpperCase().split(' ').map((w, i, arr) =>
                   i === arr.length - 1
                     ? <span key={i} style={{ color: '#C9A84C' }}>{i > 0 ? ' ' : ''}{w}</span>
@@ -38,7 +38,7 @@ export default function Footer() {
               </span>
               <p style={{ fontSize: 9, letterSpacing: 3, color: '#C9A84C', textTransform: 'uppercase', marginTop: 4 }}>Premium Showroom</p>
             </div>
-            <p style={{ fontSize: 13, lineHeight: 1.8, color: '#888', maxWidth: 240 }}>
+            <p style={{ fontSize: 13, lineHeight: 1.8, color: '#8FA8BD', maxWidth: 240 }}>
               Curating the finest marble, granite and tiles for discerning homeowners and architects since 2008.
             </p>
             <div style={{ display: 'flex', gap: 12, marginTop: 20 }}>
@@ -58,7 +58,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 style={{ color: '#fff', fontSize: 11, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 20, fontFamily: 'var(--font-body)' }}>Quick Links</h4>
+            <h4 style={{ color: '#E8F4FA', fontSize: 11, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 20, fontFamily: 'var(--font-body)' }}>Quick Links</h4>
             {[
               { to: '/', label: 'Home' },
               { to: '/products', label: 'Products' },
@@ -66,9 +66,9 @@ export default function Footer() {
               { to: '/about', label: 'About Us' },
               { to: '/contact', label: 'Contact' },
             ].map((l) => (
-              <Link key={l.to} to={l.to} style={{ display: 'block', color: '#888', fontSize: 13, textDecoration: 'none', marginBottom: 10, transition: 'color 0.2s' }}
+              <Link key={l.to} to={l.to} style={{ display: 'block', color: '#8FA8BD', fontSize: 13, textDecoration: 'none', marginBottom: 10, transition: 'color 0.2s' }}
                 onMouseEnter={(e) => e.target.style.color = '#C9A84C'}
-                onMouseLeave={(e) => e.target.style.color = '#888'}
+                onMouseLeave={(e) => e.target.style.color = '#8FA8BD'}
               >
                 {l.label}
               </Link>
@@ -77,11 +77,11 @@ export default function Footer() {
 
           {/* Categories */}
           <div>
-            <h4 style={{ color: '#fff', fontSize: 11, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 20, fontFamily: 'var(--font-body)' }}>Categories</h4>
+            <h4 style={{ color: '#E8F4FA', fontSize: 11, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 20, fontFamily: 'var(--font-body)' }}>Categories</h4>
             {['Marble', 'Granite', 'Vitrified Tiles', 'Ceramic Tiles', 'Porcelain Tiles', 'Natural Stone'].map((c) => (
-              <Link key={c} to={`/products?search=${c}`} style={{ display: 'block', color: '#888', fontSize: 13, textDecoration: 'none', marginBottom: 10 }}
+              <Link key={c} to={`/products?search=${c}`} style={{ display: 'block', color: '#8FA8BD', fontSize: 13, textDecoration: 'none', marginBottom: 10 }}
                 onMouseEnter={(e) => e.target.style.color = '#C9A84C'}
-                onMouseLeave={(e) => e.target.style.color = '#888'}
+                onMouseLeave={(e) => e.target.style.color = '#8FA8BD'}
               >
                 {c}
               </Link>
@@ -90,15 +90,15 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 style={{ color: '#fff', fontSize: 11, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 20, fontFamily: 'var(--font-body)' }}>Contact Us</h4>
+            <h4 style={{ color: '#E8F4FA', fontSize: 11, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 20, fontFamily: 'var(--font-body)' }}>Contact Us</h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              <a href={`tel:${phone.replace(/\s/g,'')}`} style={{ display: 'flex', gap: 10, color: '#888', fontSize: 13, textDecoration: 'none', alignItems: 'flex-start' }}>
+              <a href={`tel:${phone.replace(/\s/g,'')}`} style={{ display: 'flex', gap: 10, color: '#8FA8BD', fontSize: 13, textDecoration: 'none', alignItems: 'flex-start' }}>
                 <Phone size={14} style={{ color: '#C9A84C', marginTop: 2, flexShrink: 0 }} /> {phone}
               </a>
-              <a href={`mailto:${email}`} style={{ display: 'flex', gap: 10, color: '#888', fontSize: 13, textDecoration: 'none', alignItems: 'flex-start' }}>
+              <a href={`mailto:${email}`} style={{ display: 'flex', gap: 10, color: '#8FA8BD', fontSize: 13, textDecoration: 'none', alignItems: 'flex-start' }}>
                 <Mail size={14} style={{ color: '#C9A84C', marginTop: 2, flexShrink: 0 }} /> {email}
               </a>
-              <div style={{ display: 'flex', gap: 10, color: '#888', fontSize: 13, alignItems: 'flex-start' }}>
+              <div style={{ display: 'flex', gap: 10, color: '#8FA8BD', fontSize: 13, alignItems: 'flex-start' }}>
                 <MapPin size={14} style={{ color: '#C9A84C', marginTop: 2, flexShrink: 0 }} />
                 <span>{address}</span>
               </div>
@@ -108,12 +108,12 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', paddingTop: 24, gap: 12 }}>
-          <p style={{ fontSize: 12, color: '#555', margin: 0 }}>© {new Date().getFullYear()} {settings?.business_name || 'Shivshakti Distributers'}. All rights reserved.</p>
+          <p style={{ fontSize: 12, color: '#6B8FA8', margin: 0 }}>© {new Date().getFullYear()} {settings?.business_name || 'Shivshakti Distributers'}. All rights reserved.</p>
           <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
-            <p style={{ fontSize: 12, color: '#555', margin: 0 }}>Designed for luxury interiors.</p>
-            <Link to="/admin/login" style={{ fontSize: 11, color: '#444', textDecoration: 'none' }}
+            <p style={{ fontSize: 12, color: '#6B8FA8', margin: 0 }}>Designed for luxury interiors.</p>
+            <Link to="/admin/login" style={{ fontSize: 11, color: '#6B8FA8', textDecoration: 'none' }}
               onMouseEnter={(e) => e.currentTarget.style.color = '#C9A84C'}
-              onMouseLeave={(e) => e.currentTarget.style.color = '#444'}
+              onMouseLeave={(e) => e.currentTarget.style.color = '#6B8FA8'}
             >Admin</Link>
           </div>
         </div>

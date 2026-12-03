@@ -17,10 +17,10 @@ export default function AboutPage() {
   return (
     <div style={{ paddingTop: 112 }}>
       {/* Header */}
-      <div style={{ background: 'linear-gradient(135deg,#1C1C1C,#2C2420)', padding: '56px 0' }}>
+      <div style={{ background: '#D6E4F2', padding: '56px 0', borderBottom: '1px solid #C2D6EC' }}>
         <div className="container">
           <p style={{ color: '#C9A84C', fontSize: 11, letterSpacing: 4, textTransform: 'uppercase' }}>Our Story</p>
-          <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(28px,4vw,52px)', color: '#fff', margin: '8px 0 0', fontWeight: 300 }}>
+          <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(28px,4vw,52px)', color: '#1A2B3C', margin: '8px 0 0', fontWeight: 300 }}>
             About Shivshakti Distributers
           </h1>
         </div>
@@ -96,15 +96,15 @@ export default function AboutPage() {
       </section></Reveal>
 
       {/* CTA */}
-      <Reveal><section style={{ background: '#1C1C1C', padding: '64px 0', textAlign: 'center' }}>
+      <Reveal><section style={{ background: '#1A2B3C', padding: '64px 0', textAlign: 'center' }}>
         <div className="container">
-          <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(26px,3vw,40px)', color: '#fff', margin: '0 0 16px', fontWeight: 400 }}>
+          <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(26px,3vw,40px)', color: '#F5F0E8', margin: '0 0 16px', fontWeight: 400 }}>
             Start Your Project With Us
           </h2>
-          <p style={{ color: '#888', fontSize: 15, marginBottom: 36 }}>Browse our full collection or visit our New Delhi showroom for a personal consultation.</p>
+          <p style={{ color: 'rgba(245,240,232,0.75)', fontSize: 15, marginBottom: 36 }}>Browse our full collection or visit our New Delhi showroom for a personal consultation.</p>
           <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link to="/products" className="btn-gold">Browse Collection</Link>
-            <Link to="/contact" className="btn-outline">Contact Us</Link>
+            <Link to="/contact" className="btn-outline" style={{ background: 'transparent', color: '#C5A347', borderColor: '#C5A347' }}>Contact Us</Link>
           </div>
         </div>
       </section></Reveal>

@@ -1,7 +1,7 @@
 const { Category, Product } = require('../models');
 const { success, error } = require('../utils/apiResponse');
 const slugify = require('../utils/slugify');
-const { uploadToCloudinary } = require('../middleware/upload');
+const { uploadToCloudinary, deleteFromCloudinary } = require('../middleware/upload');
 
 const getAll = async (req, res, next) => {
   try {
@@ -59,8 +59,13 @@ const update = async (req, res, next) => {
     // Upload new image if provided; otherwise keep existing
     let image_url = cat.image_url;
     if (req.file) {
+      // Extract public_id from existing Cloudinary URL to delete the old asset
+      const oldPublicId = cat.image_url
+        ? cat.image_url.split('/upload/').pop()?.replace(/\.[^.]+$/, '')
+        : null;
       const uploaded = await uploadToCloudinary(req.file.buffer, 'marble_categories');
       image_url = uploaded.url;
+      if (oldPublicId) deleteFromCloudinary(oldPublicId).catch(() => {});
     }
 
     const slug = name ? slugify(name) : cat.slug;

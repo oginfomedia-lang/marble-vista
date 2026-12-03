@@ -1,4 +1,4 @@
-import { Suspense } from 'react'
+import { Suspense, useMemo } from 'react'
 import { useTexture } from '@react-three/drei'
 import * as THREE from 'three'
 
@@ -12,10 +12,17 @@ export function PlainSurface({ rotation, position, args, color = '#c8b89a' }) {
 }
 
 function TexturedSurface({ url, rotation, position, args, repeatX = 3, repeatY = 3 }) {
-  const texture = useTexture(url)
-  texture.wrapS = texture.wrapT = THREE.RepeatWrapping
-  texture.repeat.set(repeatX, repeatY)
-  texture.anisotropy = 8
+  const rawTexture = useTexture(url)
+  // Clone so each surface owns its own texture instance — prevents shared-URL mutation
+  // (useTexture caches by URL; mutating repeat/wrap on the cache affects every surface using the same URL)
+  const texture = useMemo(() => {
+    const t = rawTexture.clone()
+    t.wrapS = t.wrapT = THREE.RepeatWrapping
+    t.repeat.set(repeatX, repeatY)
+    t.anisotropy = 8
+    t.needsUpdate = true
+    return t
+  }, [rawTexture, repeatX, repeatY])
   return (
     <mesh rotation={rotation} position={position} receiveShadow>
       <planeGeometry args={args} />

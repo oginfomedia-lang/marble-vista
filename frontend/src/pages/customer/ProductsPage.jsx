@@ -256,10 +256,10 @@ export default function ProductsPage() {
   return (
     <div style={{ paddingTop: 112, paddingBottom: 80 }}>
       {/* Page header */}
-      <div style={{ background: 'linear-gradient(135deg,#1C1C1C,#2C2420)', padding: '48px 0', marginBottom: 40 }}>
+      <div style={{ background: '#D6E4F2', padding: '48px 0', marginBottom: 40, borderBottom: '1px solid #C2D6EC' }}>
         <div className="container">
           <p style={{ color: '#C9A84C', fontSize: 11, letterSpacing: 4, textTransform: 'uppercase' }}>Our Collection</p>
-          <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(28px,4vw,48px)', color: '#fff', margin: '8px 0 0', fontWeight: 300 }}>
+          <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(28px,4vw,48px)', color: '#1A2B3C', margin: '8px 0 0', fontWeight: 300 }}>
             Marble & Tiles
           </h1>
         </div>

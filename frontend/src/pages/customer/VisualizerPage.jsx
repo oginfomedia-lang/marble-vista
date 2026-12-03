@@ -37,6 +37,7 @@ const ROOM_CONFIGS = {
       { key: 'backWall',   label: 'Wall' },
       { key: 'backsplash', label: 'Backsplash' },
       { key: 'leftWall',   label: 'Side Wall' },
+      { key: 'counterTop', label: 'Counter Top' },
     ],
     cameraPos: [4, 3.5, 6],
   },
@@ -44,11 +45,21 @@ const ROOM_CONFIGS = {
     id: 'bathroom', name: 'Bathroom', description: 'Bath & Shower',
     Icon: Bath, category: 'indoor',
     surfaces: [
-      { key: 'floor',    label: 'Floor' },
-      { key: 'backWall', label: 'Back Wall' },
-      { key: 'leftWall', label: 'Side Wall' },
+      { key: 'basinBackWall',   label: 'Back Wall',    group: 'Wash Basin Area' },
+      { key: 'basinLeftWall',   label: 'Left Wall',    group: 'Wash Basin Area' },
+      { key: 'basinRightWall',  label: 'Right Wall',   group: 'Wash Basin Area' },
+      { key: 'basinCountertop', label: 'Countertop',   group: 'Wash Basin Area' },
+      { key: 'toiletBackWall',  label: 'Back Wall',    group: 'Toilet Area' },
+      { key: 'toiletLeftWall',  label: 'Left Wall',    group: 'Toilet Area' },
+      { key: 'toiletRightWall', label: 'Right Wall',   group: 'Toilet Area' },
+      { key: 'toiletFloor',     label: 'Floor',        group: 'Toilet Area' },
+      { key: 'bathBackWall',    label: 'Back Wall',    group: 'Bathing Area' },
+      { key: 'bathLeftWall',    label: 'Left Wall',    group: 'Bathing Area' },
+      { key: 'bathRightWall',   label: 'Right Wall',   group: 'Bathing Area' },
+      { key: 'bathFloor',       label: 'Floor',        group: 'Bathing Area' },
+      { key: 'showerWall',      label: 'Shower Wall',  group: 'Bathing Area' },
     ],
-    cameraPos: [3.5, 3, 5.5],
+    cameraPos: [0, 6, 11],
   },
   bedroom: {
     id: 'bedroom', name: 'Bedroom', description: 'Master Bedroom',
@@ -62,7 +73,7 @@ const ROOM_CONFIGS = {
   },
   /* ── Outdoor & Bungalow Spaces ─── */
   porch: {
-    id: 'porch', name: 'Porch', description: 'Main Entrance',
+    id: 'porch', name: 'Entrance', description: 'Main Entrance Area',
     Icon: DoorOpen, category: 'outdoor',
     surfaces: [
       { key: 'porchFloor',   label: 'Porch Floor' },
@@ -143,6 +154,98 @@ function CanvasLoader() {
   )
 }
 
+/* ── Surface dropdown ─────────────────────────────────────────────────── */
+function SurfaceDropdown({ surfaces, activeSurface, onSelect, appliedForRoom }) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef(null)
+
+  // Close on outside click
+  useEffect(() => {
+    const handler = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false) }
+    document.addEventListener('mousedown', handler)
+    return () => document.removeEventListener('mousedown', handler)
+  }, [])
+
+  const activeLabel = surfaces.find(s => s.key === activeSurface)?.label ?? 'Select Surface'
+
+  // Build groups for grouped rooms (e.g. Bathroom)
+  const hasGroups = surfaces.some(s => s.group)
+  const groups = []
+  if (hasGroups) {
+    let lastGroup = null
+    surfaces.forEach(s => {
+      const g = s.group || ''
+      if (g !== lastGroup) { groups.push({ name: g, items: [] }); lastGroup = g }
+      groups[groups.length - 1].items.push(s)
+    })
+  }
+
+  const handleSelect = (key) => { onSelect(key); setOpen(false) }
+
+  // Max dropdown height: enough for all items + group headers
+  const listMaxH = hasGroups
+    ? groups.reduce((h, g) => h + 22 + g.items.length * 32, 0)
+    : surfaces.length * 32
+  const clampedH = Math.min(listMaxH, 240)
+
+  const renderItem = ({ key, label }) => {
+    const isActive = activeSurface === key
+    const hasTexture = !!appliedForRoom[key]
+    return (
+      <button key={key} onClick={() => handleSelect(key)}
+        style={{
+          width: '100%', padding: '7px 12px', cursor: 'pointer', fontSize: 11,
+          fontWeight: isActive ? 600 : 400, textAlign: 'left', border: 'none', borderRadius: 0,
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+          background: isActive ? 'rgba(201,168,76,0.18)' : 'transparent',
+          color: isActive ? '#C9A84C' : '#aaa',
+        }}
+        onMouseEnter={e => { if (!isActive) e.currentTarget.style.background = 'rgba(255,255,255,0.05)' }}
+        onMouseLeave={e => { if (!isActive) e.currentTarget.style.background = 'transparent' }}>
+        <span>{label}</span>
+        {hasTexture && <span style={{ width: 5, height: 5, background: '#10b981', borderRadius: '50%', flexShrink: 0 }} />}
+      </button>
+    )
+  }
+
+  return (
+    <div ref={ref} style={{ position: 'relative', padding: '8px 10px 10px' }}>
+      <p style={{ margin: '0 0 5px', fontSize: 9, letterSpacing: 2, textTransform: 'uppercase', color: '#555' }}>Select Surface</p>
+
+      {/* Trigger */}
+      <button onClick={() => setOpen(o => !o)}
+        style={{
+          width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+          padding: '8px 10px', background: '#252525', border: '1px solid #3a3a3a',
+          borderRadius: 4, cursor: 'pointer',
+        }}>
+        <span style={{ fontSize: 11, fontWeight: 600, color: '#C9A84C' }}>{activeLabel}</span>
+        <ChevronDown size={12} style={{ color: '#666', transform: open ? 'rotate(180deg)' : 'none', transition: 'transform 0.18s ease', flexShrink: 0 }} />
+      </button>
+
+      {/* Dropdown list */}
+      {open && (
+        <div className="hide-scroll" style={{
+          position: 'absolute', top: '100%', left: 10, right: 10, zIndex: 50,
+          background: '#1e1e1e', border: '1px solid #333', borderRadius: 4,
+          overflowY: 'auto', maxHeight: clampedH,
+          boxShadow: '0 8px 24px rgba(0,0,0,0.5)',
+        }}>
+          {hasGroups
+            ? groups.map(({ name, items }) => (
+                <div key={name}>
+                  <p style={{ margin: 0, padding: '7px 12px 3px', fontSize: 8, letterSpacing: 2, textTransform: 'uppercase', color: '#C9A84C', fontWeight: 700, borderTop: '1px solid #2a2a2a' }}>{name}</p>
+                  {items.map(renderItem)}
+                </div>
+              ))
+            : surfaces.map(renderItem)
+          }
+        </div>
+      )}
+    </div>
+  )
+}
+
 /* ── Product thumbnail card ──────────────────────────────────────────── */
 function ProductCard({ product, applied, onSelect }) {
   const imgUrl = product.ProductImages?.[0]?.image_url || null
@@ -186,32 +289,50 @@ function RoomCard({ room, onSelect }) {
   return (
     <button
       onClick={() => onSelect(room.id)}
-      style={{ background: '#1C1C1C', border: '1px solid #2a2a2a', borderRadius: 8, padding: '24px 20px', cursor: 'pointer', textAlign: 'left', transition: 'border-color 0.25s, transform 0.2s, box-shadow 0.25s' }}
+      style={{
+        background: '#fff',
+        border: '1px solid #E8DFD0',
+        borderRadius: 16,
+        padding: '28px 20px 22px',
+        cursor: 'pointer',
+        textAlign: 'center',
+        transition: 'border-color 0.25s, transform 0.22s, box-shadow 0.25s',
+        boxShadow: '0 2px 16px rgba(48,40,32,0.07)',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: 0,
+      }}
       onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = 'rgba(201,168,76,0.5)'
-        e.currentTarget.style.transform = 'translateY(-3px)'
-        e.currentTarget.style.boxShadow = '0 12px 40px rgba(0,0,0,0.3)'
+        e.currentTarget.style.borderColor = '#B58A3A'
+        e.currentTarget.style.transform = 'translateY(-5px)'
+        e.currentTarget.style.boxShadow = '0 20px 48px rgba(48,40,32,0.12)'
       }}
       onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = '#2a2a2a'
+        e.currentTarget.style.borderColor = '#E8DFD0'
         e.currentTarget.style.transform = 'translateY(0)'
-        e.currentTarget.style.boxShadow = 'none'
+        e.currentTarget.style.boxShadow = '0 2px 16px rgba(48,40,32,0.07)'
       }}
     >
-      <div style={{ width: 42, height: 42, background: 'rgba(201,168,76,0.12)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
-        <RoomIcon size={20} style={{ color: '#C9A84C' }} />
+      {/* Icon */}
+      <div style={{ width: 56, height: 56, background: 'rgba(181,138,58,0.1)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
+        <RoomIcon size={26} style={{ color: '#B58A3A' }} />
       </div>
-      <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: 17, fontWeight: 400, color: '#fff', margin: '0 0 4px', letterSpacing: 1 }}>
+      {/* Name — Playfair Display serif, bold */}
+      <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 17, fontWeight: 700, color: '#302820', margin: '0 0 6px', letterSpacing: 0.2 }}>
         {room.name}
       </h3>
-      <p style={{ fontSize: 11, color: '#888', margin: '0 0 16px', letterSpacing: 0.5 }}>
+      {/* Description — Poppins sans-serif */}
+      <p style={{ fontFamily: "'Poppins', sans-serif", fontSize: 12, fontWeight: 400, color: '#78605B', margin: '0 0 18px', lineHeight: 1.5 }}>
         {room.description}
       </p>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <span style={{ fontSize: 10, color: '#555', letterSpacing: 1, textTransform: 'uppercase' }}>
-          {room.surfaces.length} surfaces
+      {/* Surfaces count + Explore */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 'auto' }}>
+        <span style={{ fontFamily: "'Poppins', sans-serif", fontSize: 10, fontWeight: 600, color: '#B58A3A', letterSpacing: 1, textTransform: 'uppercase' }}>
+          {room.surfaces.length} Surfaces
         </span>
-        <span style={{ fontSize: 11, color: '#C9A84C', fontWeight: 600 }}>
+        <span style={{ width: 1, height: 11, background: '#DDD', display: 'inline-block' }} />
+        <span style={{ fontFamily: "'Poppins', sans-serif", fontSize: 11, fontWeight: 600, color: '#302820' }}>
           Explore →
         </span>
       </div>
@@ -221,9 +342,9 @@ function RoomCard({ room, onSelect }) {
 
 function SectionDivider({ label }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 16, width: '100%', maxWidth: 960 }}>
-      <span style={{ fontSize: 10, letterSpacing: 2.5, textTransform: 'uppercase', color: '#C9A84C', whiteSpace: 'nowrap' }}>{label}</span>
-      <div style={{ flex: 1, height: 1, background: 'rgba(201,168,76,0.2)' }} />
+    <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 20, width: '100%', maxWidth: 1000 }}>
+      <span style={{ fontFamily: "'Poppins', sans-serif", fontSize: 11, fontWeight: 600, letterSpacing: 2, textTransform: 'uppercase', color: '#B58A3A', whiteSpace: 'nowrap' }}>{label}</span>
+      <div style={{ flex: 1, height: 1, background: 'rgba(181,138,58,0.2)' }} />
     </div>
   )
 }
@@ -233,23 +354,24 @@ function RoomSelectionScreen({ onSelect }) {
   const indoorRooms  = Object.values(ROOM_CONFIGS).filter(r => r.category === 'indoor')
   const outdoorRooms = Object.values(ROOM_CONFIGS).filter(r => r.category === 'outdoor')
   return (
-    <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '40px 24px 48px', background: '#1a1612' }}>
-      <div style={{ marginBottom: 40, textAlign: 'center' }}>
-        <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 36, fontWeight: 400, color: '#fff', letterSpacing: 2, margin: '0 0 10px' }}>
-          3D Room <span style={{ color: '#C9A84C' }}>Visualizer</span>
+    <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '48px 28px 56px', background: '#F7F3EB' }}>
+      {/* Page title */}
+      <div style={{ marginBottom: 44, textAlign: 'center' }}>
+        <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 38, fontWeight: 600, color: '#302820', letterSpacing: 0.5, margin: '0 0 12px', lineHeight: 1.2 }}>
+          3D Room <span style={{ color: '#B58A3A', fontStyle: 'italic' }}>Visualizer</span>
         </h1>
-        <p style={{ fontSize: 14, color: '#888', letterSpacing: 0.5, margin: 0 }}>
-          Select a space to explore tile combinations
+        <p style={{ fontFamily: "'Poppins', sans-serif", fontSize: 15, fontWeight: 400, color: '#78605B', letterSpacing: 0.2, margin: 0 }}>
+          Select a space to explore the combinations
         </p>
       </div>
 
       <SectionDivider label="Indoor Spaces" />
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(190px, 1fr))', gap: 16, width: '100%', maxWidth: 960, marginBottom: 36 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 20, width: '100%', maxWidth: 1000, marginBottom: 40 }}>
         {indoorRooms.map(room => <RoomCard key={room.id} room={room} onSelect={onSelect} />)}
       </div>
 
       <SectionDivider label="Outdoor & Bungalow Spaces" />
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: 16, width: '100%', maxWidth: 960 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 20, width: '100%', maxWidth: 1000 }}>
         {outdoorRooms.map(room => <RoomCard key={room.id} room={room} onSelect={onSelect} />)}
       </div>
     </div>
@@ -338,9 +460,9 @@ export default function VisualizerPage() {
   /* ── Room selection screen ─────────────────────────────────────────── */
   if (selectedRoom === null) {
     return (
-      <div style={{ height: '100vh', display: 'flex', flexDirection: 'column', background: '#1a1612', paddingTop: 72 }}>
-        <div style={{ background: '#1C1C1C', borderBottom: '1px solid #2a2a2a', padding: '12px 24px', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
-          <Link to="/products" style={{ color: '#888', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 6, fontSize: 13 }}>
+      <div style={{ height: '100vh', display: 'flex', flexDirection: 'column', background: '#F7F3EB', paddingTop: 72 }}>
+        <div style={{ background: '#F7F3EB', borderBottom: '1px solid #E8DFD0', padding: '12px 28px', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
+          <Link to="/products" style={{ fontFamily: "'Poppins', sans-serif", fontSize: 13, fontWeight: 500, color: '#78605B', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 6 }}>
             <ArrowLeft size={14} /> Back to Products
           </Link>
         </div>
@@ -407,31 +529,14 @@ export default function VisualizerPage() {
         {/* Sidebar */}
         <aside style={{ width: 268, background: '#1C1C1C', borderRight: '1px solid #2a2a2a', display: 'flex', flexDirection: 'column', flexShrink: 0 }}>
 
-          {/* Surface selector tabs */}
-          <div style={{ padding: '12px 10px 0', borderBottom: '1px solid #2a2a2a' }}>
-            <p style={{ margin: '0 0 8px 4px', fontSize: 10, letterSpacing: 2, textTransform: 'uppercase', color: '#555' }}>Apply texture to</p>
-            <div style={{ display: 'grid', gridTemplateColumns: currentSurfaces.length <= 3 ? '1fr 1fr 1fr' : '1fr 1fr', gap: 6, paddingBottom: 10 }}>
-              {currentSurfaces.map(({ key, label }) => {
-                const isActive = activeSurface === key
-                const hasTexture = !!appliedForRoom[key]
-                return (
-                  <button key={key} onClick={() => setActiveSurface(key)}
-                    style={{
-                      padding: '8px 6px',
-                      background: isActive ? 'rgba(201,168,76,0.18)' : 'rgba(255,255,255,0.03)',
-                      border: isActive ? '1px solid #C9A84C' : '1px solid #333',
-                      color: isActive ? '#C9A84C' : '#888', cursor: 'pointer', fontSize: 11,
-                      borderRadius: 4, fontWeight: isActive ? 600 : 400, letterSpacing: 0.3,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5,
-                    }}>
-                    {label}
-                    {hasTexture && (
-                      <span style={{ width: 6, height: 6, background: '#10b981', borderRadius: '50%', flexShrink: 0 }} />
-                    )}
-                  </button>
-                )
-              })}
-            </div>
+          {/* Surface selector dropdown */}
+          <div style={{ borderBottom: '1px solid #2a2a2a', flexShrink: 0 }}>
+            <SurfaceDropdown
+              surfaces={currentSurfaces}
+              activeSurface={activeSurface}
+              onSelect={setActiveSurface}
+              appliedForRoom={appliedForRoom}
+            />
           </div>
 
           {/* Search */}
@@ -445,7 +550,7 @@ export default function VisualizerPage() {
           </div>
 
           {/* Product list */}
-          <div style={{ flex: 1, overflowY: 'auto', padding: '2px 6px' }}>
+          <div className="hide-scroll" style={{ flex: 1, overflowY: 'auto', padding: '2px 6px' }}>
             {/* Clear option */}
             <button onClick={handleClearSurface}
               style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px', marginBottom: 2, background: !currentApplied ? 'rgba(201,168,76,0.12)' : 'transparent', border: !currentApplied ? '1px solid rgba(201,168,76,0.4)' : '1px solid transparent', cursor: 'pointer', borderRadius: 4 }}>
@@ -567,16 +672,19 @@ export default function VisualizerPage() {
           </div>
 
           {/* Applied summary */}
-          <div style={{ borderTop: '1px solid #2a2a2a', padding: '10px 14px', flexShrink: 0 }}>
-            <p style={{ margin: '0 0 6px', fontSize: 10, letterSpacing: 1.5, textTransform: 'uppercase', color: '#555' }}>Applied textures</p>
-            {currentSurfaces.map(({ key, label }) => (
+          <div className="hide-scroll" style={{ borderTop: '1px solid #2a2a2a', padding: '8px 14px', flexShrink: 0, maxHeight: 110, overflowY: 'auto' }}>
+            <p style={{ margin: '0 0 5px', fontSize: 10, letterSpacing: 1.5, textTransform: 'uppercase', color: '#555' }}>Applied textures</p>
+            {currentSurfaces.filter(({ key }) => appliedForRoom[key]).map(({ key, label }) => (
               <div key={key} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 3 }}>
                 <span style={{ fontSize: 11, color: '#666' }}>{label}</span>
-                <span style={{ fontSize: 11, color: appliedForRoom[key] ? '#C9A84C' : '#444', maxWidth: 120, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  {appliedForRoom[key]?.product?.name || '—'}
+                <span style={{ fontSize: 11, color: '#C9A84C', maxWidth: 130, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {appliedForRoom[key]?.product?.name}
                 </span>
               </div>
             ))}
+            {currentSurfaces.every(({ key }) => !appliedForRoom[key]) && (
+              <p style={{ margin: 0, fontSize: 11, color: '#444', fontStyle: 'italic' }}>None applied yet</p>
+            )}
           </div>
         </aside>
 

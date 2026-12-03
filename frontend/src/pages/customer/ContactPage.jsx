@@ -39,10 +39,10 @@ export default function ContactPage() {
   return (
     <div style={{ paddingTop: 112 }}>
       {/* Header */}
-      <div style={{ background: 'linear-gradient(135deg,#1C1C1C,#2C2420)', padding: '56px 0' }}>
+      <div style={{ background: '#D6E4F2', padding: '56px 0', borderBottom: '1px solid #C2D6EC' }}>
         <div className="container">
           <p style={{ color: '#C9A84C', fontSize: 11, letterSpacing: 4, textTransform: 'uppercase' }}>Get In Touch</p>
-          <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(28px,4vw,52px)', color: '#fff', margin: '8px 0 0', fontWeight: 300 }}>
+          <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(28px,4vw,52px)', color: '#1A2B3C', margin: '8px 0 0', fontWeight: 300 }}>
             Contact Us
           </h1>
         </div>
@@ -66,9 +66,9 @@ export default function ContactPage() {
                   <div>
                     <p style={{ fontSize: 11, color: '#888', letterSpacing: 1, textTransform: 'uppercase', margin: '0 0 4px' }}>{label}</p>
                     {href ? (
-                      <a href={href} style={{ fontSize: 14, color: '#1C1C1C', textDecoration: 'none', fontWeight: 500 }}>{value}</a>
+                      <a href={href} style={{ fontSize: 14, color: '#C4624A', textDecoration: 'none', fontWeight: 500 }}>{value}</a>
                     ) : (
-                      <p style={{ fontSize: 14, color: '#1C1C1C', margin: 0, fontWeight: 500 }}>{value}</p>
+                      <p style={{ fontSize: 14, color: '#1A2B3C', margin: 0, fontWeight: 500 }}>{value}</p>
                     )}
                   </div>
                 </div>

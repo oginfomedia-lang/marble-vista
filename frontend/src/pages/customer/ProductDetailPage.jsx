@@ -31,6 +31,7 @@ export default function ProductDetailPage() {
   const [form, setForm] = useState({ name: '', phone: '', email: '', message: '' })
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [enquiryError, setEnquiryError] = useState('')
 
   useEffect(() => {
     const onKey = (e) => {
@@ -58,12 +59,14 @@ export default function ProductDetailPage() {
   const handleEnquiry = async (e) => {
     e.preventDefault()
     setSubmitting(true)
+    setEnquiryError('')
     try {
       await submitEnquiry({ ...form, product_id: id })
       setSubmitted(true)
       setForm({ name: '', phone: '', email: '', message: '' })
-    } catch { /* ignore */ }
-    finally { setSubmitting(false) }
+    } catch {
+      setEnquiryError('Something went wrong. Please try again or call us directly.')
+    } finally { setSubmitting(false) }
   }
 
   if (loading) return (
@@ -96,7 +99,7 @@ export default function ProductDetailPage() {
             <ArrowLeft size={14} /> Products
           </Link>
           <span>/</span>
-          <span style={{ color: '#1C1C1C' }}>{product.name}</span>
+          <span style={{ color: '#1A2B3C' }}>{product.name}</span>
         </div>
 
         {/* Main layout */}
@@ -113,8 +116,8 @@ export default function ProductDetailPage() {
                 <button key={key} onClick={() => setViewMode(key)}
                   style={{
                     flex: 1, padding: '10px 0', border: 'none', cursor: 'pointer', fontSize: 12, fontWeight: 500,
-                    background: viewMode === key ? '#1C1C1C' : '#fff',
-                    color: viewMode === key ? '#C9A84C' : '#888',
+                    background: viewMode === key ? '#C4624A' : '#fff',
+                    color: viewMode === key ? '#fff' : '#888',
                     letterSpacing: 0.5, transition: 'all 0.15s',
                   }}>
                   {key === 'preview2d' && <Eye size={12} style={{ marginRight: 6, verticalAlign: 'middle' }} />}
@@ -183,7 +186,7 @@ export default function ProductDetailPage() {
             <p style={{ fontSize: 12, color: '#888', marginBottom: 20 }}>SKU: {product.sku}</p>
 
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 16 }}>
-              <span style={{ fontFamily: 'var(--font-heading)', fontSize: 36, color: '#1C1C1C' }}>
+              <span style={{ fontFamily: 'var(--font-heading)', fontSize: 36, color: '#C4624A' }}>
                 ₹{parseFloat(product.price_per_sqft).toLocaleString('en-IN')}
               </span>
               <span style={{ fontSize: 13, color: '#888' }}>per sqft</span>
@@ -204,7 +207,7 @@ export default function ProductDetailPage() {
                 {specs.map(({ label, value }) => (
                   <div key={label} style={{ padding: '10px 14px', background: '#F5F0E8' }}>
                     <p style={{ fontSize: 10, color: '#888', textTransform: 'uppercase', letterSpacing: 1, margin: '0 0 4px' }}>{label}</p>
-                    <p style={{ fontSize: 13, color: '#1C1C1C', margin: 0, fontWeight: 500 }}>{value}</p>
+                    <p style={{ fontSize: 13, color: '#1A2B3C', margin: 0, fontWeight: 500 }}>{value}</p>
                   </div>
                 ))}
               </div>
@@ -227,7 +230,7 @@ export default function ProductDetailPage() {
                 <div style={{ marginBottom: 32, background: '#F5F0E8', padding: 20 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
                     <Calculator size={15} style={{ color: '#C9A84C' }} />
-                    <p style={{ fontSize: 13, fontWeight: 600, margin: 0, color: '#1C1C1C' }}>Tile Calculator</p>
+                    <p style={{ fontSize: 13, fontWeight: 600, margin: 0, color: '#1A2B3C' }}>Tile Calculator</p>
                   </div>
                   <p style={{ fontSize: 12, color: '#6B6560', margin: '0 0 16px' }}>Enter your room size to find out how many tiles you need.</p>
 
@@ -357,6 +360,9 @@ export default function ProductDetailPage() {
                   <button className="btn-gold" type="submit" disabled={submitting}>
                     {submitting ? 'Sending…' : 'Send Enquiry'}
                   </button>
+                  {enquiryError && (
+                    <p style={{ color: '#dc2626', fontSize: 14, marginTop: 8, textAlign: 'center' }}>{enquiryError}</p>
+                  )}
                 </form>
               </>
             )}

@@ -59,7 +59,7 @@ function HeroCarousel({ images }) {
         {/* left-edge blend into diagonal cut */}
         <div style={{
           position: 'absolute', inset: 0, zIndex: 2, pointerEvents: 'none',
-          background: 'linear-gradient(to right, rgba(26,22,18,0.55) 0%, transparent 35%)',
+          background: 'linear-gradient(to right, rgba(214,228,242,0.7) 0%, transparent 40%)',
         }} />
         {/* bottom vignette */}
         <div style={{
@@ -90,7 +90,7 @@ function Hero({ heroImages }) {
   return (
     <section style={{
       minHeight: '100vh',
-      background: 'linear-gradient(135deg,#1a1612 0%,#2c2420 40%,#1e1a16 100%)',
+      background: '#D6E4F2',
       display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden',
     }}>
       {/* marble texture overlay */}
@@ -102,7 +102,7 @@ function Hero({ heroImages }) {
       {/* decorative right panel */}
       <div style={{
         position: 'absolute', right: 0, top: 0, bottom: 0, width: '45%',
-        background: '#1a1612',
+        background: '#1A2B3C',
         clipPath: 'polygon(12% 0,100% 0,100% 100%,0% 100%)',
         overflow: 'hidden',
       }}>
@@ -129,23 +129,23 @@ function Hero({ heroImages }) {
           </p>
           <h1 style={{
             fontFamily: 'var(--font-heading)', fontSize: 'clamp(40px,6vw,72px)',
-            color: '#fff', fontWeight: 300, lineHeight: 1.1, margin: '0 0 24px',
+            color: '#1A2B3C', fontWeight: 300, lineHeight: 1.1, margin: '0 0 24px',
           }}>
             Luxury Marble<br />
             <span style={{ color: '#C9A84C', fontStyle: 'italic' }}>Redefined</span>
           </h1>
-          <p style={{ color: '#aaa', fontSize: 15, lineHeight: 1.8, marginBottom: 40, maxWidth: 440 }}>
+          <p style={{ color: '#4A6A85', fontSize: 15, lineHeight: 1.8, marginBottom: 40, maxWidth: 440 }}>
             Discover our curated collection of premium marble, granite and tiles sourced from the world's finest quarries. Elevate every surface.
           </p>
           <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
             <Link to="/products" className="btn-gold">Explore Collection <ArrowRight size={14} /></Link>
-            <Link to="/visualizer" className="btn-outline" style={{ color: '#C9A84C', borderColor: '#C9A84C' }}>Try 3D Visualizer</Link>
+            <Link to="/visualizer" className="btn-outline">Try 3D Visualizer</Link>
           </div>
-          <div style={{ display: 'flex', gap: 40, marginTop: 56, borderTop: '1px solid #333', paddingTop: 32 }}>
+          <div style={{ display: 'flex', gap: 40, marginTop: 56, borderTop: '1px solid #C2D6EC', paddingTop: 32 }}>
             {[['500+', 'Premium Products'], ['15+', 'Years Experience'], ['10K+', 'Happy Clients']].map(([num, label]) => (
               <div key={label}>
                 <p style={{ fontFamily: 'var(--font-heading)', fontSize: 32, color: '#C9A84C', margin: 0, lineHeight: 1 }}>{num}</p>
-                <p style={{ fontSize: 11, color: '#777', letterSpacing: 1, textTransform: 'uppercase', marginTop: 4 }}>{label}</p>
+                <p style={{ fontSize: 11, color: '#4A6A85', letterSpacing: 1, textTransform: 'uppercase', marginTop: 4 }}>{label}</p>
               </div>
             ))}
           </div>
@@ -184,7 +184,7 @@ function Categories({ categories }) {
                   : <Box size={32} style={{ color: '#C9A84C', opacity: 0.5, marginBottom: 8 }} />
                 }
               </div>
-              <p style={{ textAlign: 'center', marginTop: 10, fontSize: 13, color: '#1C1C1C', letterSpacing: 0.5 }}>{cat.name}</p>
+              <p style={{ textAlign: 'center', marginTop: 10, fontSize: 13, color: '#1A2B3C', letterSpacing: 0.5 }}>{cat.name}</p>
             </Link>
           ))}
         </div>
@@ -236,7 +236,7 @@ function TileFeatures() {
     <section className="section" style={{ background: '#F4F4F4' }}>
       <div className="container">
         <div style={{ textAlign: 'center', marginBottom: 52 }}>
-          <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(26px,4vw,38px)', fontWeight: 700, color: '#1C1C1C', margin: 0, letterSpacing: 0.5 }}>
+          <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(26px,4vw,38px)', fontWeight: 700, color: '#1A2B3C', margin: 0, letterSpacing: 0.5 }}>
             Tiles Features
           </h2>
         </div>
@@ -248,7 +248,7 @@ function TileFeatures() {
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: 120 }}>
                 <div style={{
                   width: 80, height: 80,
-                  background: 'linear-gradient(145deg, #3a3a3a, #2a2a2a)',
+                  background: 'linear-gradient(145deg, #C4624A, #A05038)',
                   borderRadius: 16,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   boxShadow: '0 4px 16px rgba(0,0,0,0.18)',
@@ -260,7 +260,7 @@ function TileFeatures() {
                   <Icon size={32} style={{ color: '#fff' }} strokeWidth={1.5} />
                 </div>
                 <p style={{
-                  marginTop: 14, fontSize: 13, color: '#333', textAlign: 'center',
+                  marginTop: 14, fontSize: 13, color: '#2C3E50', textAlign: 'center',
                   lineHeight: 1.5, whiteSpace: 'pre-line', fontWeight: 400,
                 }}>
                   {label}
@@ -292,25 +292,25 @@ function WhyUs() {
     { icon: Headphones, title: 'Expert Guidance', desc: 'Our in-house designers help you choose the perfect stone for every space.' },
   ]
   return (
-    <section className="section" style={{ background: '#1C1C1C' }}>
+    <section className="section" style={{ background: '#D6E4F2' }}>
       <div className="container">
         <div style={{ textAlign: 'center', marginBottom: 48 }}>
           <p style={{ color: '#C9A84C', fontSize: 11, letterSpacing: 4, textTransform: 'uppercase' }}>Why Shivshakti Distributers</p>
-          <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(28px,4vw,42px)', color: '#fff', margin: '10px 0 0' }}>
+          <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(28px,4vw,42px)', color: '#1A2B3C', margin: '10px 0 0' }}>
             The Shivshakti Difference
           </h2>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 32 }}>
           {points.map(({ icon: Icon, title, desc }) => (
-            <div key={title} style={{ textAlign: 'center', padding: '32px 24px', border: '1px solid #333', transition: 'border-color 0.3s' }}
-              onMouseEnter={(e) => e.currentTarget.style.borderColor = '#C9A84C'}
-              onMouseLeave={(e) => e.currentTarget.style.borderColor = '#333'}
+            <div key={title} style={{ textAlign: 'center', padding: '32px 24px', border: '1px solid #C2D6EC', background: '#fff', transition: 'border-color 0.3s' }}
+              onMouseEnter={(e) => e.currentTarget.style.borderColor = '#C4624A'}
+              onMouseLeave={(e) => e.currentTarget.style.borderColor = '#C2D6EC'}
             >
-              <div style={{ width: 56, height: 56, background: 'rgba(201,168,76,0.1)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
-                <Icon size={22} style={{ color: '#C9A84C' }} />
+              <div style={{ width: 56, height: 56, background: 'rgba(196,98,74,0.1)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
+                <Icon size={22} style={{ color: '#C4624A' }} />
               </div>
-              <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: 20, color: '#fff', margin: '0 0 12px', fontWeight: 400 }}>{title}</h3>
-              <p style={{ fontSize: 13, color: '#888', lineHeight: 1.7, margin: 0 }}>{desc}</p>
+              <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: 20, color: '#1A2B3C', margin: '0 0 12px', fontWeight: 400 }}>{title}</h3>
+              <p style={{ fontSize: 13, color: '#6B7C8F', lineHeight: 1.7, margin: 0 }}>{desc}</p>
             </div>
           ))}
         </div>
@@ -334,7 +334,7 @@ function VisualizerPromo() {
               Use our interactive 3D room visualiser to see exactly how any marble or tile from our collection will look in your kitchen, bathroom or living room — before you buy.
             </p>
             <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 36px', display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {['Choose from 4 room templates', 'Apply any product texture live', 'Rotate, zoom and explore', 'Download your preview'].map((f) => (
+              {['Choose from 9 room templates', 'Apply any product texture live', 'Rotate, zoom and explore', 'Download your preview'].map((f) => (
                 <li key={f} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, color: '#444' }}>
                   <span style={{ width: 6, height: 6, background: '#C9A84C', borderRadius: '50%', flexShrink: 0 }} />
                   {f}
@@ -343,7 +343,7 @@ function VisualizerPromo() {
             </ul>
             <Link to="/visualizer" className="btn-gold">Launch Visualizer <ArrowRight size={14} /></Link>
           </div>
-          <div style={{ background: 'linear-gradient(135deg,#2c2420,#1a1612)', minHeight: 380, position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ background: 'linear-gradient(135deg,#C4624A,#A05038)', minHeight: 380, position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             {/* Animated tile grid mockup */}
             <div style={{ position: 'absolute', inset: 0, opacity: 0.15 }}>
               {Array.from({ length: 24 }).map((_, i) => (

@@ -31,34 +31,38 @@ function PorchFurniture() {
         <meshStandardMaterial color="#f5f0e8" roughness={0.9} />
       </mesh>
 
-      {/* Left pillar */}
-      <mesh position={[-2.6, 1.8, -3.4]} castShadow>
+      {/* Left pillar — front-left corner of porch landing */}
+      <mesh position={[-2.75, 1.8, 0.3]} castShadow>
         <boxGeometry args={[0.5, 3.6, 0.5]} />{stone}
       </mesh>
-      {/* Right pillar */}
-      <mesh position={[2.6, 1.8, -3.4]} castShadow>
+      {/* Right pillar — front-right corner of porch landing */}
+      <mesh position={[2.75, 1.8, 0.3]} castShadow>
         <boxGeometry args={[0.5, 3.6, 0.5]} />{stone}
       </mesh>
 
       {/* Arch beam connecting pillars */}
-      <mesh position={[0, 3.6, -3.4]}>
-        <boxGeometry args={[5.7, 0.4, 0.5]} />{stone}
+      <mesh position={[0, 3.6, 0.3]}>
+        <boxGeometry args={[5.5, 0.4, 0.5]} />{stone}
       </mesh>
 
-      {/* Main door */}
-      <mesh position={[0, 1.3, -4.42]} castShadow>
+      {/* Main door — right side of back wall (near right pillar) */}
+      <mesh position={[2.5, 1.3, -4.42]} castShadow>
         <boxGeometry args={[1.2, 2.6, 0.08]} />{door}
       </mesh>
       {/* Door frame */}
-      <mesh position={[0, 1.3, -4.4]}>
+      <mesh position={[2.5, 1.3, -4.4]}>
         <boxGeometry args={[1.4, 2.8, 0.06]} />
         <meshStandardMaterial color="#8b6a4a" roughness={0.6} />
       </mesh>
-      {/* Door side lights (glass panels alongside door) */}
-      <mesh position={[-0.85, 1.3, -4.41]}>
-        <boxGeometry args={[0.4, 2.0, 0.05]} />{glass}
+      {/* Door handle — vertical bar on left side of door */}
+      <mesh position={[2.08, 1.15, -4.37]}>
+        <boxGeometry args={[0.05, 0.28, 0.05]} />{metal}
       </mesh>
-      <mesh position={[0.85, 1.3, -4.41]}>
+      <mesh position={[2.08, 1.15, -4.37]}>
+        <boxGeometry args={[0.12, 0.05, 0.05]} />{metal}
+      </mesh>
+      {/* Glass side light — to the left of door, center wall stays open */}
+      <mesh position={[1.65, 1.3, -4.41]}>
         <boxGeometry args={[0.4, 2.0, 0.05]} />{glass}
       </mesh>
 
@@ -94,12 +98,12 @@ function PorchFurniture() {
         <boxGeometry args={[0.08, 0.5, 0.5]} />{wood}
       </mesh>
 
-      {/* Ceiling lights */}
-      <mesh position={[-1.8, 3.5, -2.0]}>
+      {/* Ceiling lights — above pillars */}
+      <mesh position={[-2.75, 3.5, 0.3]}>
         <boxGeometry args={[0.3, 0.14, 0.3]} />
         <meshStandardMaterial color="#d4b060" roughness={0.3} metalness={0.4} />
       </mesh>
-      <mesh position={[1.8, 3.5, -2.0]}>
+      <mesh position={[2.75, 3.5, 0.3]}>
         <boxGeometry args={[0.3, 0.14, 0.3]} />
         <meshStandardMaterial color="#d4b060" roughness={0.3} metalness={0.4} />
       </mesh>
@@ -148,14 +152,14 @@ export default function Porch({ applied = {} }) {
       {/* Left pillar front face */}
       <Surface
         url={applied.pillar?.url}
-        rotation={[0, 0, 0]} position={[-2.6, 1.8, -3.14]}
+        rotation={[0, 0, 0]} position={[-2.75, 1.8, 0.56]}
         args={[0.5, 3.6]} repeatX={1} repeatY={3}
         plainColor="#a09080"
       />
       {/* Right pillar front face */}
       <Surface
         url={applied.pillar?.url}
-        rotation={[0, 0, 0]} position={[2.6, 1.8, -3.14]}
+        rotation={[0, 0, 0]} position={[2.75, 1.8, 0.56]}
         args={[0.5, 3.6]} repeatX={1} repeatY={3}
         plainColor="#a09080"
       />

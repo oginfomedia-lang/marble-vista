@@ -23,8 +23,8 @@ function NavItem({ to, label, scrolled, isHome }) {
         letterSpacing: 1.5,
         textTransform: 'uppercase',
         fontWeight: 500,
-        color: isActive || hover ? '#C9A84C' : (scrolled || !isHome ? '#1C1C1C' : '#fff'),
-        borderBottom: isActive ? '1px solid #C9A84C' : 'none',
+        color: isActive || hover ? '#C4624A' : (scrolled || !isHome ? '#1A3C5E' : '#fff'),
+        borderBottom: isActive ? '1px solid #C4624A' : 'none',
         paddingBottom: 2,
         transition: 'color 0.2s',
       })}
@@ -64,12 +64,12 @@ export default function Navbar() {
       }}
     >
       {/* Top bar */}
-      <div style={{ background: '#1C1C1C', padding: '8px 0' }}>
+      <div style={{ background: '#D6E4F2', padding: '8px 0', borderBottom: '1px solid #C2D6EC' }}>
         <div className="container" style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 24 }}>
-          <a href={`tel:${(settings?.phone || '').replace(/\s/g, '')}`} style={{ color: '#C9A84C', fontSize: 12, letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: 6, textDecoration: 'none' }}>
-            <Phone size={12} /> {settings?.phone || '+91 98765 43210'}
+          <a href={`tel:${(settings?.phone || '').replace(/\s/g, '')}`} style={{ color: '#1A2B3C', fontSize: 12, letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: 6, textDecoration: 'none' }}>
+            <Phone size={12} style={{ color: '#C9A84C' }} /> {settings?.phone || '+91 98765 43210'}
           </a>
-          <span style={{ color: '#888', fontSize: 12 }}>{settings?.hours || 'Mon–Sat 10AM–7PM'}</span>
+          <span style={{ color: '#4A6A85', fontSize: 12 }}>{settings?.hours || 'Mon–Sat 10AM–7PM'}</span>
         </div>
       </div>
 
@@ -77,7 +77,7 @@ export default function Navbar() {
       <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 72 }}>
         {/* Logo */}
         <Link to="/" style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', lineHeight: 1 }}>
-          <span style={{ fontFamily: 'var(--font-heading)', fontSize: 26, fontWeight: 400, color: scrolled || !isHome ? '#1C1C1C' : '#fff', letterSpacing: 2 }}>
+          <span style={{ fontFamily: 'var(--font-heading)', fontSize: 26, fontWeight: 400, color: scrolled || !isHome ? '#1A3C5E' : '#fff', letterSpacing: 2 }}>
             {(settings?.business_name || 'SHIVSHAKTI DISTRIBUTERS').toUpperCase().split(' ').map((w, i, arr) =>
               i === arr.length - 1
                 ? <span key={i} style={{ color: '#C9A84C' }}>{i > 0 ? ' ' : ''}{w}</span>
@@ -103,7 +103,7 @@ export default function Navbar() {
         <button
           className="md:hidden"
           onClick={() => setOpen(!open)}
-          style={{ background: 'none', border: 'none', cursor: 'pointer', color: scrolled || !isHome ? '#1C1C1C' : '#fff' }}
+          style={{ background: 'none', border: 'none', cursor: 'pointer', color: scrolled || !isHome ? '#1A3C5E' : '#fff' }}
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -124,7 +124,7 @@ export default function Navbar() {
                 letterSpacing: 1.5,
                 textTransform: 'uppercase',
                 textDecoration: 'none',
-                color: isActive ? '#C9A84C' : '#1C1C1C',
+                color: isActive ? '#C4624A' : '#1A3C5E',
                 fontWeight: isActive ? 500 : 400,
               })}
             >
