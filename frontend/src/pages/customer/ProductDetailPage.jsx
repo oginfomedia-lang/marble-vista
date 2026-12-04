@@ -186,10 +186,16 @@ export default function ProductDetailPage() {
             <p style={{ fontSize: 12, color: '#888', marginBottom: 20 }}>SKU: {product.sku}</p>
 
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 16 }}>
-              <span style={{ fontFamily: 'var(--font-heading)', fontSize: 36, color: '#C4624A' }}>
-                ₹{parseFloat(product.price_per_sqft).toLocaleString('en-IN')}
-              </span>
-              <span style={{ fontSize: 13, color: '#888' }}>per sqft</span>
+              {parseFloat(product.price_per_sqft) > 0 ? (
+                <>
+                  <span style={{ fontFamily: 'var(--font-heading)', fontSize: 36, color: '#C4624A' }}>
+                    ₹{parseFloat(product.price_per_sqft).toLocaleString('en-IN')}
+                  </span>
+                  <span style={{ fontSize: 13, color: '#888' }}>per sqft</span>
+                </>
+              ) : (
+                <span style={{ fontSize: 16, color: '#888', fontStyle: 'italic' }}>Price on Request</span>
+              )}
             </div>
 
             <div style={{ marginBottom: 24 }}><StockBadge inv={product.Inventory} /></div>

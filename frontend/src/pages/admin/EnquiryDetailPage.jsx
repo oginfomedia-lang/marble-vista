@@ -151,7 +151,11 @@ export default function EnquiryDetailPage() {
               <h3 style={{ fontSize: 14, fontWeight: 600, margin: '0 0 12px', color: '#374151' }}>Enquired Product</h3>
               <p style={{ fontSize: 13, fontWeight: 500, margin: 0 }}>{enquiry.Product.name}</p>
               <p style={{ fontSize: 11, color: '#9CA3AF', margin: '4px 0 0' }}>SKU: {enquiry.Product.sku}</p>
-              <p style={{ fontSize: 13, color: '#C9A84C', margin: '8px 0 0', fontWeight: 500 }}>₹{parseFloat(enquiry.Product.price_per_sqft).toLocaleString('en-IN')} / sqft</p>
+              <p style={{ fontSize: 13, color: '#C9A84C', margin: '8px 0 0', fontWeight: 500 }}>
+                {parseFloat(enquiry.Product.price_per_sqft) > 0
+                  ? `₹${parseFloat(enquiry.Product.price_per_sqft).toLocaleString('en-IN')} / sqft`
+                  : 'Price on Request'}
+              </p>
             </div>
           )}
         </div>

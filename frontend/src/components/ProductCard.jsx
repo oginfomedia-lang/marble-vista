@@ -52,10 +52,16 @@ export default function ProductCard({ product }) {
         </h3>
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-          <span style={{ fontFamily: 'var(--font-heading)', fontSize: 20, color: '#1C1C1C' }}>
-            ₹{parseFloat(product.price_per_sqft).toLocaleString('en-IN')}
-            <span style={{ fontSize: 12, color: '#888', fontFamily: 'var(--font-body)' }}>/sqft</span>
-          </span>
+          {parseFloat(product.price_per_sqft) > 0 ? (
+            <span style={{ fontFamily: 'var(--font-heading)', fontSize: 20, color: '#1C1C1C' }}>
+              ₹{parseFloat(product.price_per_sqft).toLocaleString('en-IN')}
+              <span style={{ fontSize: 12, color: '#888', fontFamily: 'var(--font-body)' }}>/sqft</span>
+            </span>
+          ) : (
+            <span style={{ fontSize: 13, color: '#888', fontStyle: 'italic' }}>
+              Price on Request
+            </span>
+          )}
           <StockBadge inv={product.Inventory} />
         </div>
 

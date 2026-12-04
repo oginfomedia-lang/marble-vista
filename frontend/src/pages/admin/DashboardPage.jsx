@@ -80,7 +80,11 @@ export default function DashboardPage() {
                     <p style={{ fontSize: 11, color: '#9CA3AF', margin: '2px 0 0' }}>{p.sku} · {p.Category?.name}</p>
                   </div>
                   <div style={{ textAlign: 'right' }}>
-                    <p style={{ fontSize: 13, fontWeight: 500, margin: 0 }}>₹{parseFloat(p.price_per_sqft).toLocaleString('en-IN')}</p>
+                    <p style={{ fontSize: 13, fontWeight: 500, margin: 0 }}>
+                      {parseFloat(p.price_per_sqft) > 0
+                        ? `₹${parseFloat(p.price_per_sqft).toLocaleString('en-IN')}`
+                        : <span style={{ color: '#9CA3AF' }}>—</span>}
+                    </p>
                     <span style={{ fontSize: 10, padding: '2px 6px', background: p.is_active ? '#d1fae5' : '#fee2e2', color: p.is_active ? '#065f46' : '#991b1b', borderRadius: 2 }}>
                       {p.is_active ? 'Active' : 'Inactive'}
                     </span>

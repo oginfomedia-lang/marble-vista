@@ -27,7 +27,8 @@
     "mysql2": "^3.24.6",
     "nodemailer": "^10.6.1",
     "sequelize": "^6.37.8",
-    "socket.io": "^4.8.4"
+    "socket.io": "^4.8.4",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

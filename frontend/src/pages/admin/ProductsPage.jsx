@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Plus, Pencil, Trash2, Search, ToggleLeft, ToggleRight } from 'lucide-react'
+import { Plus, Pencil, Trash2, Search, ToggleLeft, ToggleRight, FileUp } from 'lucide-react'
 import api from '../../services/api'
 
 export default function AdminProductsPage() {
@@ -55,7 +55,12 @@ export default function AdminProductsPage() {
           <h1 style={{ fontSize: 24, fontWeight: 600, margin: 0 }}>Products</h1>
           <p style={{ fontSize: 13, color: '#6B7280', marginTop: 4 }}>{pagination?.total ?? '—'} total products</p>
         </div>
-        <Link to="/admin/products/add" className="btn-gold"><Plus size={15} /> Add Product</Link>
+        <div style={{ display: 'flex', gap: 10 }}>
+          <Link to="/admin/products/import" className="btn-outline" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <FileUp size={15} /> Import
+          </Link>
+          <Link to="/admin/products/add" className="btn-gold"><Plus size={15} /> Add Product</Link>
+        </div>
       </div>
 
       {/* Search */}
@@ -99,7 +104,11 @@ export default function AdminProductsPage() {
                     <p style={{ margin: '2px 0 0', fontSize: 11, color: '#9CA3AF' }}>SKU: {p.sku}</p>
                   </td>
                   <td style={{ padding: '14px 16px', color: '#374151' }}>{p.Category?.name || '—'}</td>
-                  <td style={{ padding: '14px 16px', fontWeight: 500 }}>₹{parseFloat(p.price_per_sqft).toLocaleString('en-IN')}</td>
+                  <td style={{ padding: '14px 16px', fontWeight: 500 }}>
+                    {parseFloat(p.price_per_sqft) > 0
+                      ? `₹${parseFloat(p.price_per_sqft).toLocaleString('en-IN')}`
+                      : <span style={{ color: '#9CA3AF' }}>—</span>}
+                  </td>
                   <td style={{ padding: '14px 16px' }}>
                     <span style={{ color: stockColor, fontWeight: 500 }}>
                       {qty} {p.Inventory?.unit || ''}

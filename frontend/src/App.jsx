@@ -18,6 +18,7 @@ import ResetPasswordPage from './pages/admin/ResetPasswordPage'
 import DashboardPage from './pages/admin/DashboardPage'
 import AdminProductsPage from './pages/admin/ProductsPage'
 import ProductFormPage from './pages/admin/ProductFormPage'
+import ProductImportPage from './pages/admin/ProductImportPage'
 import CategoriesPage from './pages/admin/CategoriesPage'
 import InventoryPage from './pages/admin/InventoryPage'
 import EnquiriesPage from './pages/admin/EnquiriesPage'
@@ -53,6 +54,7 @@ function AppRoutes() {
         <Route path="dashboard"            element={<DashboardPage />} />
         <Route path="products"             element={<AdminProductsPage />} />
         <Route path="products/add"         element={<ProductFormPage />} />
+        <Route path="products/import"      element={<ProductImportPage />} />
         <Route path="products/edit/:id"    element={<ProductFormPage />} />
         <Route path="categories"           element={<CategoriesPage />} />
         <Route path="inventory"            element={<InventoryPage />} />

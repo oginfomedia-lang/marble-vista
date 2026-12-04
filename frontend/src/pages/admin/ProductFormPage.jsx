@@ -46,7 +46,8 @@ export default function ProductFormPage() {
           const p = r.data.data
           setForm({
             name: p.name || '', sku: p.sku || '', category_id: p.category_id || '',
-            description: p.description || '', price_per_sqft: p.price_per_sqft || '',
+            description: p.description || '',
+            price_per_sqft: parseFloat(p.price_per_sqft) > 0 ? p.price_per_sqft : '',
             unit: p.unit || 'sqft', finish: p.finish || '', material: p.material || '',
             thickness_mm: p.thickness_mm || '', length_cm: p.length_cm || '',
             width_cm: p.width_cm || '', is_active: !!p.is_active, is_featured: !!p.is_featured,
@@ -87,7 +88,11 @@ export default function ProductFormPage() {
     try {
       const fd = new FormData()
       Object.entries(form).forEach(([k, v]) => {
-        if (v !== '' && v !== null && v !== undefined) fd.append(k, v)
+        if (k === 'price_per_sqft') {
+          fd.append(k, v === '' || v === null || v === undefined ? '0' : v)
+        } else if (v !== '' && v !== null && v !== undefined) {
+          fd.append(k, v)
+        }
       })
       newFiles.forEach((f) => fd.append('images', f))
 
@@ -159,8 +164,8 @@ export default function ProductFormPage() {
             <div style={{ background: '#fff', border: '1px solid #E5E7EB', padding: 24, display: 'flex', flexDirection: 'column', gap: 18 }}>
               <h3 style={{ fontSize: 14, fontWeight: 600, margin: 0, color: '#374151' }}>Pricing & Unit</h3>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                <Field label="Price per sqft (₹)" required>
-                  <input className="input-base" name="price_per_sqft" type="number" step="0.01" min="0" value={form.price_per_sqft} onChange={handleChange} required placeholder="250.00" />
+                <Field label="Price per sqft (₹)">
+                  <input className="input-base" name="price_per_sqft" type="number" step="0.01" min="0" value={form.price_per_sqft} onChange={handleChange} placeholder="Optional (leave blank if hidden)" />
                 </Field>
                 <Field label="Unit">
                   <select className="input-base" name="unit" value={form.unit} onChange={handleChange}>
@@ -176,13 +181,19 @@ export default function ProductFormPage() {
                 <Field label="Finish">
                   <select className="input-base" name="finish" value={form.finish} onChange={handleChange}>
                     <option value="">Select…</option>
-                    {FINISH_OPTIONS.map((f) => <option key={f} value={f}>{f}</option>)}
+                    {(form.finish && !FINISH_OPTIONS.includes(form.finish)
+                      ? [...FINISH_OPTIONS, form.finish]
+                      : FINISH_OPTIONS
+                    ).map((f) => <option key={f} value={f}>{f}</option>)}
                   </select>
                 </Field>
                 <Field label="Material">
                   <select className="input-base" name="material" value={form.material} onChange={handleChange}>
                     <option value="">Select…</option>
-                    {MATERIAL_OPTIONS.map((m) => <option key={m} value={m}>{m}</option>)}
+                    {(form.material && !MATERIAL_OPTIONS.includes(form.material)
+                      ? [...MATERIAL_OPTIONS, form.material]
+                      : MATERIAL_OPTIONS
+                    ).map((m) => <option key={m} value={m}>{m}</option>)}
                   </select>
                 </Field>
                 <Field label="Thickness (mm)">

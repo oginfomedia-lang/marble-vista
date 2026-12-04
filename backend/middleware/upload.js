@@ -18,6 +18,28 @@ const upload = multer({
   },
 });
 
+const IMPORT_MIMETYPES = [
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', // .xlsx
+  'application/vnd.ms-excel',  // .xls
+  'text/csv',
+  'application/csv',
+  'text/plain', // some browsers send .csv as text/plain
+];
+
+// Separate multer instance for spreadsheet/CSV imports
+const uploadImport = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 }, // 5 MB
+  fileFilter: (req, file, cb) => {
+    const ext = (file.originalname || '').toLowerCase();
+    if (IMPORT_MIMETYPES.includes(file.mimetype) || ext.endsWith('.xlsx') || ext.endsWith('.csv')) {
+      cb(null, true);
+    } else {
+      cb(new Error('Only .xlsx or .csv files are allowed for import'), false);
+    }
+  },
+});
+
 // Upload a single buffer to Cloudinary and return { url, public_id }
 const uploadToCloudinary = (buffer, folder = 'marble_products') => {
   return new Promise((resolve, reject) => {
@@ -36,4 +58,4 @@ const uploadToCloudinary = (buffer, folder = 'marble_products') => {
 const deleteFromCloudinary = (publicId) =>
   cloudinary.uploader.destroy(publicId).catch(() => {});
 
-module.exports = { upload, uploadToCloudinary, deleteFromCloudinary };
+module.exports = { upload, uploadImport, uploadToCloudinary, deleteFromCloudinary };
